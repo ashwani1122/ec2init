@@ -12,6 +12,12 @@ app.get("/todos", (req, res) => {
   res.json(todos);
 });
 
+app.get("/todo:id", (req, res) => {
+  const todo = todos.find(t => t.id == req.params.id);
+  if (!todo) return res.status(404).json({ message: "Todo not found" });
+  res.json(todo);
+});
+
 // Add a todo
 app.post("/todos", (req, res) => {
   const todo = {
